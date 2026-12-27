@@ -1,0 +1,19 @@
+{
+  "name": "stub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node check.mjs",
+    "test": "node --test test/stub.test.mjs"
+  },
+  "dependencies": {
+    "imapflow": "^2.15.2",
+    "mailparser": "^3.15.14",
+    "pg": "^8.23.1"
+  }
+}

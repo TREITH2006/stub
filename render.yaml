@@ -1,0 +1,21 @@
+# Render reads this file: New > Blueprint, then choose this repository.
+services:
+  - type: web
+    name: stub
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MAX_USERS
+        value: "100"
+      - key: MAIL_KEY
+        generateValue: true
+      - key: DATABASE_URL # Render asks for this one: the Neon connection string
+        sync: false
+      - key: SARVAM_API_KEY # and this one
+        sync: false
